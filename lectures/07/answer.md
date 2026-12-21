@@ -82,7 +82,7 @@ REPORT RequestId: 5c6cb898-9863-4f60-beff-0e66bae4cc54 Duration: 5434.50 ms Bill
   - 構成：画面配信は `aws_cloudfront_distribution` と `aws_s3_bucket`、認証は `aws_cognito_user_pool`・`aws_cognito_user`・`aws_cognito_user_pool_client`、API入口は `aws_api_gateway_rest_api`・`aws_api_gateway_authorizer`・`aws_api_gateway_stage`、処理は `aws_lambda_function.chat`、回答生成はAmazon Bedrock、ログは `aws_cloudwatch_log_group.chat_lambda`。IAMロール・ポリシー、API Gatewayのメソッド／統合／デプロイ、CloudFrontの配信設定などもTerraformで管理している。state用の別S3バケットはTerraform stateを保存するために演習とは別に作成した。
   - 月額試算：利用者100人×1日10回×20日＝月20,000質問を仮定する。1回答あたり入力9トークン、出力512トークン、Amazon Nova Liteのオンデマンド料金を入力$0.06／1Mトークン、出力$0.24／1Mトークンとして計算した。推論月額は `20,000 × (9 × $0.06/1M + 512 × $0.24/1M) = $2.47/月`。これは短い単一の観測呼び出しと同じトークン数で一定だと仮定した概算で、会話履歴が増える入力トークンや無料利用枠、Lambda・API Gateway・CloudFront・S3・CloudWatch Logsの料金は含まない。
 - AI ツールを使った箇所と、自分で確かめた範囲：AIツールでTerraformコマンドの実行と結果の整理を依頼し、計画の要約、apply結果、401、LambdaのログをAWSの出力で確認した。月額単価はAmazon Bedrockの料金ページで確認し、トークン数は実際のLambdaログの `usage` を使用した。
-- 気づき・疑問：ログイン前のアクセスではLambdaが呼ばれず、認証エラーはAPI Gatewayで処理される。観測した出力トークン数は512であり、会話を続けると入力トークン数も増えるため、月額は利用形態に応じて変わる。
+- 気づき・疑問：ターミナルを使ってチャットボットを作り、その費用についても実践で確認できたのが良かった。ターミナルでうまくいかない時はAIエージェントに相談しながら行うことで宿題を提出できた。
 
 ### 実装 の記録
 
